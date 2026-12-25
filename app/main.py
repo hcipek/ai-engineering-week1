@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.concurrency import asynccontextmanager
 
 from app.api.routes import router
-from app.services.llm.factory import get_provider
+from app.services.llm.provider_factory import get_provider
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):

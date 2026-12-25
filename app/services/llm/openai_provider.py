@@ -32,3 +32,6 @@ class OpenAIProvider:
             raise LLMError("AI Model returned an empty response.")
 
         return ChatResponse(answer=answer, model=self._model)
+
+    async def close(self) -> None:
+        await self._client.close()

@@ -26,3 +26,6 @@ class ClaudeProvider:
         if not answer:
             raise LLMError("Empty response")
         return ChatResponse(answer=answer, model=self._model)
+
+    async def close(self) -> None:
+        await self._client.close()
