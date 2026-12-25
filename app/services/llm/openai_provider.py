@@ -3,7 +3,6 @@ from openai import AsyncOpenAI, OpenAIError
 from app.schemas.chat import ChatResponse
 from app.services.llm.base import SYSTEM_PROMPT, LLMError
 
-
 class OpenAIProvider:
     def __init__(self, api_key: str, model: str):
         self._client = AsyncOpenAI(api_key=api_key)
