@@ -54,3 +54,12 @@ async def test_generate_fails_when_api_call_fails():
         await provider.generate("test_message")
 
     assert str(exc_info.value) == "OpenAI request failed"
+
+@pytest.mark.asyncio
+async def test_close_closes_client():
+    provider = OpenAIProvider(api_key="test_key", model="test_model")
+    provider._client.close = AsyncMock()
+
+    await provider.close()
+
+    provider._client.close.assert_awaited_once()
