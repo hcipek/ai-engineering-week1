@@ -1,5 +1,3 @@
-from functools import lru_cache
-
 from app.config import settings
 
 from app.services.llm.base import LLMProvider
@@ -11,7 +9,6 @@ PROVIDERS = {
     "claude": ClaudeProvider,
 }
 
-@lru_cache
 def get_provider() -> LLMProvider:
     provider_class = PROVIDERS.get(settings.llm_provider)
     if not provider_class:
